@@ -8,8 +8,8 @@ export function ComparePage() {
   return (
     <PageContainer>
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">Compare</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-xl font-semibold text-text-primary">Compare</h1>
+        <p className="text-sm text-text-secondary">
           {u1} vs {u2}
         </p>
       </div>

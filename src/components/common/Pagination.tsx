@@ -8,23 +8,23 @@ export function Pagination({ page, pages, onPageChange }: PaginationProps) {
   if (pages <= 1) return null
 
   return (
-    <div className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-3 text-sm">
+    <div className="flex items-center justify-between border-t border-border bg-surface px-4 py-3 text-sm">
       <button
         type="button"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        className="rounded-md border border-slate-300 px-3 py-1.5 text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 hover:enabled:bg-slate-50"
+        className="rounded-md border border-border px-3 py-1.5 text-text-primary disabled:cursor-not-allowed disabled:opacity-40 hover:enabled:bg-surface-hover"
       >
         Previous
       </button>
-      <span className="text-slate-500">
+      <span className="text-text-secondary">
         Page {page} of {pages}
       </span>
       <button
         type="button"
         disabled={page >= pages}
         onClick={() => onPageChange(page + 1)}
-        className="rounded-md border border-slate-300 px-3 py-1.5 text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 hover:enabled:bg-slate-50"
+        className="rounded-md border border-border px-3 py-1.5 text-text-primary disabled:cursor-not-allowed disabled:opacity-40 hover:enabled:bg-surface-hover"
       >
         Next
       </button>

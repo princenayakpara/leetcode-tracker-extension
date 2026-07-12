@@ -7,11 +7,11 @@ export function ErrorState({ error, username }: { error: unknown; username?: str
   const isNotFound = error instanceof HttpError && error.status === 404
 
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 py-16 text-center">
-      <p className="text-sm font-medium text-red-800">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-difficulty-hard/30 bg-difficulty-hard/10 py-16 text-center">
+      <p className="text-sm font-medium text-difficulty-hard">
         {isNotFound ? `No user found${username ? ` for "${username}"` : ''}.` : 'Something went wrong loading this data.'}
       </p>
-      {!isNotFound && error instanceof Error && <p className="text-xs text-red-600">{error.message}</p>}
+      {!isNotFound && error instanceof Error && <p className="text-xs text-difficulty-hard/80">{error.message}</p>}
     </div>
   )
 }

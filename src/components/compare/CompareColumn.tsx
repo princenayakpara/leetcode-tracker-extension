@@ -56,7 +56,7 @@ export function CompareColumn({ username }: { username: string }) {
       <div className="flex items-center justify-between gap-4">
         <Link to={`/${username}`} className="flex items-center gap-3 hover:opacity-80">
           <Avatar username={username} size={44} />
-          <span className="text-lg font-semibold text-slate-900">{username}</span>
+          <span className="text-lg font-semibold text-text-primary">{username}</span>
         </Link>
         <ProcessScoreBadge score={current.score} sampleSize={current.sampleSize} />
       </div>

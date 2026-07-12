@@ -10,7 +10,7 @@ export interface TooltipRow {
 export function ChartTooltipBody({ title, rows }: { title?: string; rows: TooltipRow[] }) {
   return (
     <div
-      className="rounded-md border px-3 py-2 text-xs shadow-md"
+      className="rounded-md border px-3 py-2 text-xs"
       style={{ background: CHART_SURFACE, borderColor: CHART_GRIDLINE, color: CHART_INK_PRIMARY }}
     >
       {title && <div className="mb-1 font-semibold">{title}</div>}

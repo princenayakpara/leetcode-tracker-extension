@@ -24,7 +24,7 @@ export function ChartContainer({
   children,
 }: ChartContainerProps) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-border bg-surface p-4">
       <div className="mb-3 flex items-start justify-between gap-4">
         <div>
           <h3 className="text-sm font-semibold" style={{ color: CHART_INK_PRIMARY }}>

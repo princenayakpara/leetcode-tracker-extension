@@ -31,8 +31,8 @@ export function LeaderboardPage() {
     <PageContainer>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Leaderboard</h1>
-          <p className="text-sm text-slate-500">Top 100 by Process Score.</p>
+          <h1 className="text-xl font-semibold text-text-primary">Leaderboard</h1>
+          <p className="text-sm text-text-secondary">Top 100 by Process Score.</p>
           <MockDataNote />
         </div>
         <LeaderboardSearch onFind={handleFind} />

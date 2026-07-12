@@ -25,15 +25,15 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-red-200 bg-red-50 py-20 text-center">
-          <p className="text-base font-semibold text-red-800">Something went wrong</p>
-          <p className="max-w-sm text-sm text-red-600">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-difficulty-hard/30 bg-difficulty-hard/10 py-20 text-center">
+          <p className="text-base font-semibold text-difficulty-hard">Something went wrong</p>
+          <p className="max-w-sm text-sm text-difficulty-hard/80">
             This page hit an unexpected error. Reloading usually fixes it.
           </p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="mt-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-bg hover:bg-accent-hover"
           >
             Reload page
           </button>

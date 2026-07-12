@@ -36,16 +36,16 @@ export function DataTable<T>({
   emptyMessage = 'No sessions match these filters.',
 }: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
-      <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead className="bg-slate-50">
+    <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+      <table className="min-w-full divide-y divide-border text-sm">
+        <thead className="bg-surface">
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
                 scope="col"
                 aria-sort={col.sortable ? (sortBy === col.key ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none') : undefined}
-                className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 ${
+                className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-text-secondary ${
                   col.align === 'right' ? 'text-right' : 'text-left'
                 }`}
               >
@@ -53,7 +53,7 @@ export function DataTable<T>({
                   <button
                     type="button"
                     onClick={() => onSortChange?.(col.key)}
-                    className="cursor-pointer select-none rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500 hover:text-slate-700"
+                    className="cursor-pointer select-none rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent hover:text-text-primary"
                   >
                     {col.label}
                     {sortBy === col.key && <span className="ml-1">{sortDir === 'asc' ? '↑' : '↓'}</span>}
@@ -65,7 +65,7 @@ export function DataTable<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-border">
           {rows.length === 0 && (
             <tr>
               <td colSpan={columns.length} className="p-0">
@@ -81,8 +81,8 @@ export function DataTable<T>({
                 key={key}
                 id={`row-${key}`}
                 tabIndex={onRowClick ? 0 : undefined}
-                className={`${onRowClick ? 'cursor-pointer hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-500' : ''} ${
-                  isHighlighted ? 'bg-amber-50 outline outline-2 -outline-offset-2 outline-amber-400' : ''
+                className={`${onRowClick ? 'cursor-pointer hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent' : ''} ${
+                  isHighlighted ? 'bg-difficulty-medium/10 outline outline-2 -outline-offset-2 outline-difficulty-medium' : ''
                 }`}
                 onClick={() => onRowClick?.(row)}
                 onKeyDown={
@@ -97,7 +97,7 @@ export function DataTable<T>({
                 }
               >
                 {columns.map((col) => (
-                  <td key={col.key} className={`px-4 py-2.5 text-slate-700 ${col.align === 'right' ? 'text-right' : 'text-left'}`}>
+                  <td key={col.key} className={`px-4 py-2.5 text-text-primary ${col.align === 'right' ? 'text-right' : 'text-left'}`}>
                     {col.render(row)}
                   </td>
                 ))}

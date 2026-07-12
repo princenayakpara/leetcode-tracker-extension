@@ -32,15 +32,15 @@ export function LeaderboardSearch({ onFind }: LeaderboardSearchProps) {
           setNotFound(false)
         }}
         aria-describedby={notFound ? 'leaderboard-search-status' : undefined}
-        className="w-56 rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+        className="w-56 rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text-primary"
       />
       <button
         type="submit"
-        className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800"
+        className="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-bg hover:bg-accent-hover"
       >
         Find
       </button>
-      <span id="leaderboard-search-status" role="status" aria-live="polite" className="text-xs text-red-600">
+      <span id="leaderboard-search-status" role="status" aria-live="polite" className="text-xs text-difficulty-hard">
         {notFound && 'Not in the top 100 for this tab.'}
       </span>
     </form>

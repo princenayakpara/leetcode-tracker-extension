@@ -54,7 +54,7 @@ export function SessionDetailPage() {
       <PageContainer>
         <EmptyState message={`Session "${sessionId}" was not found for ${username}.`} />
         <div className="mt-4 text-center">
-          <Link to={`/${username}`} className="text-sm font-medium text-blue-600 hover:underline">
+          <Link to={`/${username}`} className="text-sm font-medium text-accent hover:underline">
             Back to profile
           </Link>
         </div>
@@ -65,7 +65,7 @@ export function SessionDetailPage() {
   return (
     <PageContainer>
       <div className="mb-4">
-        <Link to={`/${username}`} className="text-sm font-medium text-blue-600 hover:underline">
+        <Link to={`/${username}`} className="text-sm font-medium text-accent hover:underline">
           ← Back to {username}'s profile
         </Link>
       </div>

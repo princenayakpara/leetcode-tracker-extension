@@ -19,21 +19,21 @@ export interface SessionHeaderProps {
  *  so this badge is byte-identical to what that row already showed. */
 export function SessionHeader({ username, session, score, sampleSize }: SessionHeaderProps) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-lg border border-border bg-surface p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar username={username} size={48} />
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-semibold text-slate-900">{session.title}</h1>
+              <h1 className="text-xl font-semibold text-text-primary">{session.title}</h1>
               {session.difficulty && (
                 <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${DIFFICULTY_BADGE_CLASSES[session.difficulty]}`}>
                   {session.difficulty}
                 </span>
               )}
             </div>
-            <p className="text-sm text-slate-500">
-              <Link to={`/${username}`} className="font-medium text-blue-600 hover:underline">
+            <p className="text-sm text-text-secondary">
+              <Link to={`/${username}`} className="font-medium text-accent hover:underline">
                 {username}
               </Link>
               {' · '}
@@ -44,9 +44,9 @@ export function SessionHeader({ username, session, score, sampleSize }: SessionH
         {score !== undefined && <ProcessScoreBadge score={score} sampleSize={sampleSize} size="lg" />}
       </div>
 
-      <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-4">
+      <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Verdict</dt>
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Verdict</dt>
           <dd className="mt-1">
             <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${VERDICT_BADGE_CLASSES[session.verdict]}`}>
               {session.verdict}
@@ -54,16 +54,16 @@ export function SessionHeader({ username, session, score, sampleSize }: SessionH
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Runs</dt>
-          <dd className="text-lg font-semibold text-slate-900">{session.runs}</dd>
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Runs</dt>
+          <dd className="text-lg font-semibold text-text-primary">{session.runs}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Submits</dt>
-          <dd className="text-lg font-semibold text-slate-900">{session.submits}</dd>
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Submits</dt>
+          <dd className="text-lg font-semibold text-text-primary">{session.submits}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Paste?</dt>
-          <dd className="text-lg font-semibold text-slate-900">
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Paste?</dt>
+          <dd className="text-lg font-semibold text-text-primary">
             {session.pasteEvent.occurred ? `Yes (${session.pasteEvent.pastedLines}L)` : 'No'}
           </dd>
         </div>

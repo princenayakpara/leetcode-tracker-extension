@@ -7,7 +7,7 @@ export const DIFFICULTY_ORDER: Difficulty[] = ['Easy', 'Medium', 'Hard']
 export const DIFFICULTY_COLORS: Record<Difficulty, string> = {
   Easy: '#2cbb5d',
   Medium: '#ffc01e',
-  Hard: '#ff375f',
+  Hard: '#ff4d73',
 }
 
 export const DIFFICULTY_BADGE_CLASSES: Record<Difficulty, string> = {

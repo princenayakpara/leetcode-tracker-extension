@@ -23,26 +23,26 @@ export function SampleProfileSection() {
   return (
     <div id="sample-profile" className="scroll-mt-6 py-10">
       <div className="text-center">
-        <h2 className="text-xl font-semibold text-slate-900">A real profile, before you install anything</h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <h2 className="text-xl font-semibold text-text-primary">A real profile, before you install anything</h2>
+        <p className="mt-1 text-sm text-text-secondary">
           This is a live sample profile rendered with the same components every user gets.
         </p>
       </div>
 
-      <div className="mt-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="mt-6 rounded-lg border border-border bg-surface p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link to={`/${SAMPLE_USERNAME}`} className="flex items-center gap-3 hover:opacity-80">
             <Avatar username={SAMPLE_USERNAME} size={48} />
             <div>
-              <p className="text-base font-semibold text-slate-900">{SAMPLE_USERNAME}</p>
-              <p className="text-xs text-slate-500">Sample profile</p>
+              <p className="text-base font-semibold text-text-primary">{SAMPLE_USERNAME}</p>
+              <p className="text-xs text-text-secondary">Sample profile</p>
             </div>
           </Link>
           <div className="flex items-center gap-3">
             <ProcessScoreBadge score={current.score} sampleSize={current.sampleSize} />
             <Link
               to={`/${SAMPLE_USERNAME}`}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-text-primary hover:bg-surface-hover"
             >
               View full profile
             </Link>

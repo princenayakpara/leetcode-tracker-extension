@@ -20,7 +20,7 @@ export function LeaderboardTable({ rows, highlightedUsername }: LeaderboardTable
       render: (r) => (
         <div className="flex items-center gap-2">
           <Avatar username={r.username} size={24} />
-          <span className="font-medium text-slate-900">{r.username}</span>
+          <span className="font-medium text-text-primary">{r.username}</span>
         </div>
       ),
     },

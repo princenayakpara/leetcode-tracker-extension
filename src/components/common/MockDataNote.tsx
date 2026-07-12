@@ -2,7 +2,7 @@
  *  "Derived from mocked verdict data" chart caption, just page-level instead of chart-level. */
 export function MockDataNote() {
   return (
-    <p className="mt-2 text-xs text-slate-500">
+    <p className="mt-2 text-xs text-text-secondary">
       Showing sample data — this demo runs on mocked telemetry until the real backend is connected.
     </p>
   )

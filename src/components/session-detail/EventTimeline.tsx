@@ -16,15 +16,15 @@ const EVENT_LABELS: Record<Event['type'], string> = {
 }
 
 const EVENT_DOT_CLASSES: Record<Event['type'], string> = {
-  session_start: 'bg-slate-400',
-  question_meta: 'bg-slate-400',
-  edit_snapshot: 'bg-blue-400',
-  paste: 'bg-amber-500',
-  run_verdict: 'bg-slate-400',
-  submit_verdict: 'bg-slate-400',
-  tab_blur: 'bg-slate-300',
-  tab_focus: 'bg-slate-300',
-  session_end: 'bg-slate-400',
+  session_start: 'bg-text-secondary',
+  question_meta: 'bg-text-secondary',
+  edit_snapshot: 'bg-accent',
+  paste: 'bg-difficulty-medium',
+  run_verdict: 'bg-text-secondary',
+  submit_verdict: 'bg-text-secondary',
+  tab_blur: 'bg-border',
+  tab_focus: 'bg-border',
+  session_end: 'bg-text-secondary',
 }
 
 function verdictBadgeFor(statusMsg: string) {
@@ -37,21 +37,21 @@ function EventDetail({ event }: { event: Event }) {
   switch (event.type) {
     case 'edit_snapshot':
       return (
-        <span className="text-slate-500">
+        <span className="text-text-secondary">
           {event.payload.lineCount} lines
-          {event.payload.linesAdded > 0 && <span className="text-green-700"> +{event.payload.linesAdded}</span>}
-          {event.payload.linesRemoved > 0 && <span className="text-red-700"> -{event.payload.linesRemoved}</span>}
+          {event.payload.linesAdded > 0 && <span className="text-difficulty-easy"> +{event.payload.linesAdded}</span>}
+          {event.payload.linesRemoved > 0 && <span className="text-difficulty-hard"> -{event.payload.linesRemoved}</span>}
         </span>
       )
     case 'paste':
       return (
-        <span className="text-amber-700">
+        <span className="text-difficulty-medium">
           {event.payload.pastedLines} lines pasted ({(event.payload.pctOfCurrentCode * 100).toFixed(0)}% of code)
         </span>
       )
     case 'run_verdict':
       return (
-        <span className="flex items-center gap-2 text-slate-500">
+        <span className="flex items-center gap-2 text-text-secondary">
           {verdictBadgeFor(event.payload.statusMsg) ?? event.payload.statusMsg}
           <span>
             {event.payload.totalCorrect}/{event.payload.totalTestcases} passed
@@ -60,7 +60,7 @@ function EventDetail({ event }: { event: Event }) {
       )
     case 'submit_verdict':
       return (
-        <span className="flex items-center gap-2 text-slate-500">
+        <span className="flex items-center gap-2 text-text-secondary">
           {verdictBadgeFor(event.payload.statusMsg) ?? event.payload.statusMsg}
           <span>
             {event.payload.totalCorrect}/{event.payload.totalTestcases} passed · {event.payload.runtime} · {event.payload.memory}
@@ -68,9 +68,9 @@ function EventDetail({ event }: { event: Event }) {
         </span>
       )
     case 'question_meta':
-      return <span className="text-slate-500">{event.payload.title}</span>
+      return <span className="text-text-secondary">{event.payload.title}</span>
     case 'session_end':
-      return <span className="text-slate-500">Active time: {Math.round(event.payload.activeMs / 60_000)}m</span>
+      return <span className="text-text-secondary">Active time: {Math.round(event.payload.activeMs / 60_000)}m</span>
     default:
       return null
   }
@@ -81,20 +81,20 @@ function EventDetail({ event }: { event: Event }) {
  *  row; unhandled fields just show the type label with no detail. */
 export function EventTimeline({ events }: { events: Event[] }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-      <h3 className="mb-3 text-sm font-semibold text-slate-900">Event Timeline</h3>
+    <div className="rounded-lg border border-border bg-surface p-4">
+      <h3 className="mb-3 text-sm font-semibold text-text-primary">Event Timeline</h3>
       <ol className="space-y-0">
         {events.map((event, i) => (
-          <li key={i} className="flex gap-3 border-l-2 border-slate-100 py-2 pl-4 last:pb-0">
+          <li key={i} className="flex gap-3 border-l-2 border-border py-2 pl-4 last:pb-0">
             <span className={`mt-1.5 -ml-[21px] h-2.5 w-2.5 shrink-0 rounded-full ${EVENT_DOT_CLASSES[event.type]}`} />
-            <span className="w-20 shrink-0 text-xs text-slate-500">{timeOfDay(event.ts)}</span>
-            <span className="w-36 shrink-0 text-sm font-medium text-slate-700">{EVENT_LABELS[event.type]}</span>
+            <span className="w-20 shrink-0 text-xs text-text-secondary">{timeOfDay(event.ts)}</span>
+            <span className="w-36 shrink-0 text-sm font-medium text-text-primary">{EVENT_LABELS[event.type]}</span>
             <span className="text-sm">
               <EventDetail event={event} />
             </span>
           </li>
         ))}
-        {events.length === 0 && <li className="py-8 text-center text-sm text-slate-500">No events recorded for this session.</li>}
+        {events.length === 0 && <li className="py-8 text-center text-sm text-text-secondary">No events recorded for this session.</li>}
       </ol>
     </div>
   )

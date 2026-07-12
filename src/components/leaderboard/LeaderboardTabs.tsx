@@ -7,7 +7,7 @@ const TABS: Array<{ key: LeaderboardPeriod; label: string }> = [
 
 export function LeaderboardTabs({ active, onChange }: { active: LeaderboardPeriod; onChange: (period: LeaderboardPeriod) => void }) {
   return (
-    <div className="border-b border-slate-200">
+    <div className="border-b border-border">
       <nav className="flex gap-6" role="tablist">
         {TABS.map((tab) => (
           <button
@@ -18,8 +18,8 @@ export function LeaderboardTabs({ active, onChange }: { active: LeaderboardPerio
             onClick={() => onChange(tab.key)}
             className={`border-b-2 px-1 py-3 text-sm font-medium ${
               active === tab.key
-                ? 'border-slate-900 text-slate-900'
-                : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'
+                ? 'border-accent text-text-primary'
+                : 'border-transparent text-text-secondary hover:border-border hover:text-text-primary'
             }`}
           >
             {tab.label}

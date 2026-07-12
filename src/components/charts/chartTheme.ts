@@ -10,8 +10,8 @@ import type { Difficulty, ErrorType, Verdict } from '../../api/types'
 export const CHART_SURFACE = '#282828'
 export const CHART_INK_PRIMARY = '#eeeeee'
 export const CHART_INK_SECONDARY = '#b3b3b3'
-export const CHART_INK_MUTED = '#8a8a8a'
-export const CHART_GRIDLINE = '#3a3a3a'
+export const CHART_INK_MUTED = '#a0a0a0'
+export const CHART_GRIDLINE = '#454545'
 export const CHART_BASELINE = '#4a4a4a'
 
 // Difficulty maps naturally onto the palette's reserved status roles
@@ -20,7 +20,7 @@ export const CHART_BASELINE = '#4a4a4a'
 export const DIFFICULTY_CHART_COLORS: Record<Difficulty, string> = {
   Easy: '#2cbb5d', // status: good
   Medium: '#ffc01e', // status: warning
-  Hard: '#ff375f', // status: critical
+  Hard: '#ff4d73', // status: critical — brightened from LeetCode's literal #FF375F, see index.css
 }
 
 // Accepted reuses the "good" status color; the 4 failure verdicts are a genuine

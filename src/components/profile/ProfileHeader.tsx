@@ -30,13 +30,13 @@ export function ProfileHeader({ username, stats, sessions }: ProfileHeaderProps)
   }
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-lg border border-border bg-surface p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar username={username} size={56} />
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">{username}</h1>
-            <p className="text-sm text-slate-500">
+            <h1 className="text-xl font-semibold text-text-primary">{username}</h1>
+            <p className="text-sm text-text-secondary">
               {stats.totalSessions} sessions · {formatMs(totalActiveMs)} active time
             </p>
           </div>
@@ -54,11 +54,11 @@ export function ProfileHeader({ username, stats, sessions }: ProfileHeaderProps)
                 placeholder="Username to compare"
                 value={compareUsername}
                 onChange={(e) => setCompareUsername(e.target.value)}
-                className="w-44 rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+                className="w-44 rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text-primary"
               />
               <button
                 type="submit"
-                className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800"
+                className="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-bg hover:bg-accent-hover"
               >
                 Compare
               </button>
@@ -68,7 +68,7 @@ export function ProfileHeader({ username, stats, sessions }: ProfileHeaderProps)
               type="button"
               aria-expanded={showCompareInput}
               onClick={() => setShowCompareInput(true)}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-text-primary hover:bg-surface-hover"
             >
               Compare with…
             </button>
@@ -77,22 +77,22 @@ export function ProfileHeader({ username, stats, sessions }: ProfileHeaderProps)
         </div>
       </div>
 
-      <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-4">
+      <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Attempted</dt>
-          <dd className="text-lg font-semibold text-slate-900">{attemptedCount}</dd>
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Attempted</dt>
+          <dd className="text-lg font-semibold text-text-primary">{attemptedCount}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Accepted</dt>
-          <dd className="text-lg font-semibold text-slate-900">{acceptedCount}</dd>
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Accepted</dt>
+          <dd className="text-lg font-semibold text-text-primary">{acceptedCount}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Total Sessions</dt>
-          <dd className="text-lg font-semibold text-slate-900">{stats.totalSessions}</dd>
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Total Sessions</dt>
+          <dd className="text-lg font-semibold text-text-primary">{stats.totalSessions}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Active Time</dt>
-          <dd className="text-lg font-semibold text-slate-900">{formatMs(totalActiveMs)}</dd>
+          <dt className="text-xs font-medium uppercase tracking-wide text-text-secondary">Active Time</dt>
+          <dd className="text-lg font-semibold text-text-primary">{formatMs(totalActiveMs)}</dd>
         </div>
       </dl>
     </div>
