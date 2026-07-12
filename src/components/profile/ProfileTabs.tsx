@@ -9,11 +9,13 @@ const TABS: Array<{ key: ProfileTab; label: string }> = [
 export function ProfileTabs({ active, onChange }: { active: ProfileTab; onChange: (tab: ProfileTab) => void }) {
   return (
     <div className="border-b border-slate-200">
-      <nav className="flex gap-6">
+      <nav className="flex gap-6" role="tablist">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             type="button"
+            role="tab"
+            aria-selected={active === tab.key}
             onClick={() => onChange(tab.key)}
             className={`border-b-2 px-1 py-3 text-sm font-medium ${
               active === tab.key

@@ -7,15 +7,15 @@ export interface ProcessScoreBadgeProps {
 }
 
 function bandClasses(score: number): string {
-  if (score >= 75) return 'bg-green-100 text-green-800 ring-green-600/20'
-  if (score >= 50) return 'bg-amber-100 text-amber-800 ring-amber-600/20'
-  return 'bg-red-100 text-red-800 ring-red-600/20'
+  if (score >= 75) return 'bg-difficulty-easy/15 text-difficulty-easy ring-difficulty-easy/30'
+  if (score >= 50) return 'bg-difficulty-medium/15 text-difficulty-medium ring-difficulty-medium/30'
+  return 'bg-difficulty-hard/15 text-difficulty-hard ring-difficulty-hard/30'
 }
 
 export function ProcessScoreBadge({ score, sampleSize, size = 'md' }: ProcessScoreBadgeProps) {
   if (sampleSize < 3) {
     return (
-      <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-500 ring-1 ring-inset ring-slate-500/20">
+      <span className="inline-flex items-center rounded-full bg-surface-hover px-3 py-1 text-xs font-medium text-text-secondary ring-1 ring-inset ring-border">
         Process Score — insufficient data
       </span>
     )

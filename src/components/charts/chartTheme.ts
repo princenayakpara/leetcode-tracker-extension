@@ -1,35 +1,37 @@
 // Color tokens for Recharts (which needs raw hex, not Tailwind classes). Sourced from
-// the dataviz skill's validated reference palette (light mode only — this app has no
-// dark mode). Kept in sync BY HAND with the --color-difficulty-* tokens in src/index.css,
-// which exist for non-chart UI (badges, table cells) that CAN consume Tailwind classes.
-// If they ever drift, this file is canonical.
+// the dataviz skill's validated reference palette, retuned for the LeetCode-inspired
+// dark theme (this app has no light mode). Kept in sync BY HAND with the
+// --color-difficulty-* tokens in src/index.css, which exist for non-chart UI (badges,
+// table cells) that CAN consume Tailwind classes. If they ever drift, this file is
+// canonical.
 
 import type { Difficulty, ErrorType, Verdict } from '../../api/types'
 
-export const CHART_SURFACE = '#fcfcfb'
-export const CHART_INK_PRIMARY = '#0b0b0b'
-export const CHART_INK_SECONDARY = '#52514e'
-export const CHART_INK_MUTED = '#898781'
-export const CHART_GRIDLINE = '#e1e0d9'
-export const CHART_BASELINE = '#c3c2b7'
+export const CHART_SURFACE = '#282828'
+export const CHART_INK_PRIMARY = '#eeeeee'
+export const CHART_INK_SECONDARY = '#b3b3b3'
+export const CHART_INK_MUTED = '#8a8a8a'
+export const CHART_GRIDLINE = '#3a3a3a'
+export const CHART_BASELINE = '#4a4a4a'
 
 // Difficulty maps naturally onto the palette's reserved status roles
 // (good/warning/critical) — Easy/Medium/Hard read as a severity ladder, not an
-// arbitrary categorical set.
+// arbitrary categorical set. Values match LeetCode's real difficulty colors.
 export const DIFFICULTY_CHART_COLORS: Record<Difficulty, string> = {
-  Easy: '#0ca30c', // status: good
-  Medium: '#fab219', // status: warning
-  Hard: '#d03b3b', // status: critical
+  Easy: '#2cbb5d', // status: good
+  Medium: '#ffc01e', // status: warning
+  Hard: '#ff375f', // status: critical
 }
 
 // Accepted reuses the "good" status color; the 4 failure verdicts are a genuine
-// categorical (identity, not severity) set, assigned fixed categorical slots.
+// categorical (identity, not severity) set, assigned fixed categorical slots —
+// brightened from the light-theme originals so they clear contrast on a dark surface.
 export const VERDICT_CHART_COLORS: Record<Verdict, string> = {
-  Accepted: '#0ca30c',
-  'Wrong Answer': '#e34948', // categorical slot 6 (red)
-  TLE: '#eb6834', // categorical slot 8 (orange)
-  RE: '#e87ba4', // categorical slot 7 (magenta) — sub-3:1 contrast, mitigated with direct labels
-  CE: '#4a3aa7', // categorical slot 5 (violet)
+  Accepted: '#2cbb5d',
+  'Wrong Answer': '#ff6b6b', // categorical slot 6 (red)
+  TLE: '#ff9f5a', // categorical slot 8 (orange)
+  RE: '#ff8fb3', // categorical slot 7 (magenta)
+  CE: '#a78bfa', // categorical slot 5 (violet)
 }
 
 export const ERROR_TYPE_CHART_COLORS: Record<ErrorType, string> = {
@@ -40,24 +42,26 @@ export const ERROR_TYPE_CHART_COLORS: Record<ErrorType, string> = {
 }
 
 // Sequential single-hue (blue) ramp, for magnitude/ordinal encodings (activity heatmap,
-// paste-size buckets). Per the skill's ordinal-ramp rule, the step nearest the surface
-// must still clear 2:1 contrast on light — step 300 is comfortably inside that floor.
+// paste-size buckets). Brightness increases with value — the opposite direction from the
+// light-theme ramp — since a dark ramp needs to get brighter, not darker, to read as "more".
 export const SEQUENTIAL_BLUE = {
-  step150: '#b7d3f6',
-  step300: '#6da7ec',
-  step450: '#2a78d6',
-  step600: '#184f95',
+  step150: '#2a3a52',
+  step300: '#3d5a8a',
+  step450: '#5b8fd6',
+  step600: '#8ab4f0',
 }
 
-/** Ordered light->dark, for a 3-bucket ordinal encoding (paste size <10/10-50/>50 lines). */
+/** Ordered dim->bright, for a 3-bucket ordinal encoding (paste size <10/10-50/>50 lines). */
 export const PASTE_BUCKET_COLORS = [SEQUENTIAL_BLUE.step300, SEQUENTIAL_BLUE.step450, SEQUENTIAL_BLUE.step600]
 
 // Paste-occurred is framed as a status pair: independence (no paste) is "good",
 // a paste event is a "warning" signal (lower independence score) — not a neutral
-// categorical choice.
+// categorical choice. Reuses the difficulty good/warning tokens instead of a separate pair.
 export const PASTE_STATUS_COLORS = {
-  noPaste: '#0ca30c',
-  paste: '#fab219',
+  noPaste: DIFFICULTY_CHART_COLORS.Easy,
+  paste: DIFFICULTY_CHART_COLORS.Medium,
 }
 
-export const PROCESS_SCORE_LINE_COLOR = SEQUENTIAL_BLUE.step450
+// Kept blue (not accent orange) so the Process Score trend line doesn't visually collide
+// with accent-colored CTAs elsewhere on the same page.
+export const PROCESS_SCORE_LINE_COLOR = SEQUENTIAL_BLUE.step600

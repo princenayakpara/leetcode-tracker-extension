@@ -199,31 +199,50 @@ export function mockStats(username: string): Stats {
   }
 }
 
-/** Full session + event list, used when GET /sessions/:id is unreachable. */
-export function mockSessionDetail(sessionId: string): { session: Session; events: Event[] } {
+/**
+ * Full session + event list, used when GET /sessions/:id is unreachable.
+ *
+ * When `username` is supplied, the underlying Session is looked up from that user's
+ * mockSessionsList() (the SAME deterministic list useUserSessions() falls back to)
+ * instead of being drawn independently — otherwise a session opened from the Sessions
+ * table would show a different problem/difficulty/verdict/runs/submits in its detail
+ * timeline than the row the user just clicked. Falls back to an independent draw only
+ * when no username is given or the sessionId isn't found in that user's list (e.g. a
+ * stale/foreign link) — this is a rare edge case, not the read path used by the app.
+ */
+export function mockSessionDetail(sessionId: string, username?: string): { session: Session; events: Event[] } {
   const rng = createRng(`${sessionId}:detail`)
-  const problem = rng.pick(PROBLEM_POOL)
-  const startedAt = new Date(Date.now() - rng.int(0, 30) * DAY_MS)
-  const activeMs = rng.int(5 * 60_000, 35 * 60_000)
-  const endedAt = new Date(startedAt.getTime() + activeMs)
-  const language = rng.pick(LANGUAGES)
+  const knownSession = username ? mockSessionsList(username).find((s) => s.sessionId === sessionId) : undefined
 
-  const session: Session = {
-    sessionId,
-    leetcodeUsername: 'mock-user',
-    problemSlug: problem.slug,
-    questionId: problem.questionId,
-    title: problem.title,
-    difficulty: problem.difficulty,
-    topicTags: problem.tags,
-    language,
-    startedAt: startedAt.toISOString(),
-    endedAt: endedAt.toISOString(),
-    activeMs,
-    totalEvents: 0,
-    createdAt: startedAt.toISOString(),
-    updatedAt: endedAt.toISOString(),
-  }
+  const session: Session =
+    knownSession ??
+    (() => {
+      const problem = rng.pick(PROBLEM_POOL)
+      const startedAt = new Date(Date.now() - rng.int(0, 30) * DAY_MS)
+      const activeMs = rng.int(5 * 60_000, 35 * 60_000)
+      const endedAt = new Date(startedAt.getTime() + activeMs)
+      return {
+        sessionId,
+        leetcodeUsername: username ?? 'mock-user',
+        problemSlug: problem.slug,
+        questionId: problem.questionId,
+        title: problem.title,
+        difficulty: problem.difficulty,
+        topicTags: problem.tags,
+        language: rng.pick(LANGUAGES),
+        startedAt: startedAt.toISOString(),
+        endedAt: endedAt.toISOString(),
+        activeMs,
+        totalEvents: 0,
+        createdAt: startedAt.toISOString(),
+        updatedAt: endedAt.toISOString(),
+      }
+    })()
+
+  const startedAt = new Date(session.startedAt)
+  const endedAt = new Date(session.endedAt ?? session.startedAt)
+  const activeMs = session.activeMs
+  const language = session.language
 
   const enriched = enrichOne(session, session.leetcodeUsername)
   const events: Event[] = []
@@ -236,7 +255,13 @@ export function mockSessionDetail(sessionId: string): { session: Session; events
     leetcodeUsername: session.leetcodeUsername,
     ts: new Date(step()).toISOString(),
     type: 'question_meta',
-    payload: { difficulty: problem.difficulty, questionId: problem.questionId, title: problem.title, titleSlug: problem.slug, topicTags: problem.tags },
+    payload: {
+      difficulty: session.difficulty ?? 'Medium',
+      questionId: session.questionId,
+      title: session.title,
+      titleSlug: session.problemSlug,
+      topicTags: session.topicTags,
+    },
   })
 
   const snapshotCount = enriched.editSnapshotCount

@@ -12,7 +12,7 @@ export function ChartLegend({ items }: { items: ChartLegendItem[] }) {
     <ul className="flex flex-wrap gap-3">
       {items.map((item) => (
         <li key={item.label} className="flex items-center gap-1.5 text-xs" style={{ color: CHART_INK_SECONDARY }}>
-          <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
           {item.label}
         </li>
       ))}

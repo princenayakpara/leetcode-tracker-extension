@@ -38,7 +38,7 @@ export function ChartContainer({
         </div>
         {legend}
       </div>
-      <div style={{ height }}>
+      <div style={{ height }} role="img" aria-label={subtitle ? `${title}: ${subtitle}` : title}>
         {isLoading ? (
           <div className="flex h-full items-center justify-center text-sm" style={{ color: CHART_INK_MUTED }}>
             Loading…

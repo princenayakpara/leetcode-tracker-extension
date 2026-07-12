@@ -46,9 +46,14 @@ export async function getUserSessions(username: string): Promise<WithSource<Sess
 /**
  * GET /api/sessions/:sessionId — real backend endpoint, returns a session plus all
  * of its events. Falls back to a synthetic session+events only when unreachable.
+ * `username` is optional context (not part of the real endpoint's contract) that lets
+ * the mock fallback reuse that user's already-generated session list, so the detail
+ * timeline agrees with what the Sessions table showed for the same sessionId — see
+ * mockSessionDetail's doc comment.
  */
 export async function getSessionDetail(
   sessionId: string,
+  username?: string,
 ): Promise<WithSource<{ session: Session; events: Event[] }>> {
   try {
     const data = await apiFetch<{ session: Session; events: Event[] }>(
@@ -58,7 +63,7 @@ export async function getSessionDetail(
   } catch (err) {
     if (err instanceof NetworkUnreachableError) {
       console.warn(`[api] backend unreachable, using mock session detail for "${sessionId}"`)
-      return { data: mockSessionDetail(sessionId), source: 'mock' }
+      return { data: mockSessionDetail(sessionId, username), source: 'mock' }
     }
     throw err
   }

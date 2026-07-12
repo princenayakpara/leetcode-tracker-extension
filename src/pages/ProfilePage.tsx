@@ -7,6 +7,7 @@ import { SessionsTab } from '../components/profile/SessionsTab'
 import { PatternsTab } from '../components/profile/PatternsTab'
 import { LoadingState } from '../components/common/LoadingState'
 import { ErrorState } from '../components/common/ErrorState'
+import { MockDataNote } from '../components/common/MockDataNote'
 import { useUserStats } from '../hooks/api/useUserStats'
 import { useUserSessions } from '../hooks/api/useUserSessions'
 import { useProfileFilters } from '../hooks/useProfileFilters'
@@ -48,6 +49,7 @@ export function ProfilePage() {
   return (
     <PageContainer>
       <ProfileHeader username={username} stats={stats} sessions={sessions} />
+      <MockDataNote />
       <div className="mt-6">
         <ProfileTabs active={filters.tab} onChange={setTab} />
 

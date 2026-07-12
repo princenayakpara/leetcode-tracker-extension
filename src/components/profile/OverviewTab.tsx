@@ -4,6 +4,7 @@ import { DifficultyBarSection } from './overview/DifficultyBarSection'
 import { ProcessScoreTrendSection } from './overview/ProcessScoreTrendSection'
 import { ChartContainer } from '../charts/ChartContainer'
 import { ActivityHeatmap, type HeatmapValue } from '../charts/ActivityHeatmap'
+import { EmptyState } from '../common/EmptyState'
 import type { Difficulty, EnrichedSession, Stats } from '../../api/types'
 
 export interface OverviewTabProps {
@@ -27,6 +28,14 @@ export function OverviewTab({ stats, sessions, difficulty, onDifficultyChange }:
 
   const today = useMemo(() => new Date(), [])
   const yearAgo = useMemo(() => new Date(today.getTime() - 365 * DAY_MS), [today])
+
+  if (sessions.length === 0) {
+    return (
+      <div className="py-6">
+        <EmptyState message="No sessions recorded yet." />
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-6 py-6">

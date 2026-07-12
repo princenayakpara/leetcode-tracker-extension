@@ -19,12 +19,21 @@ export class NetworkUnreachableError extends Error {
   }
 }
 
+const FETCH_TIMEOUT_MS = 8_000
+
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const timeoutController = new AbortController()
+  const timeoutId = setTimeout(() => timeoutController.abort(), FETCH_TIMEOUT_MS)
+
   let res: Response
   try {
-    res = await fetch(`${API_BASE}${path}`, init)
+    res = await fetch(`${API_BASE}${path}`, { ...init, signal: init?.signal ?? timeoutController.signal })
   } catch (err) {
+    // A timed-out request aborts the same way a connection failure would — both mean
+    // "couldn't reach the backend," so both fall back to mock data via NetworkUnreachableError.
     throw new NetworkUnreachableError(err)
+  } finally {
+    clearTimeout(timeoutId)
   }
 
   if (!res.ok) {

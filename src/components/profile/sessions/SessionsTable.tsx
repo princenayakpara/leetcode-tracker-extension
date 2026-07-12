@@ -60,7 +60,7 @@ export function SessionsTable({ username, rows, scoreBySessionId, sortBy, sortDi
       columns={columns}
       rows={rows}
       getRowKey={(r) => r.sessionId}
-      onRowClick={(r) => navigate(`/stats/${username}/${r.problemSlug}`)}
+      onRowClick={(r) => navigate(`/stats/${username}/${r.sessionId}`)}
       sortBy={sortBy}
       sortDir={sortDir}
       onSortChange={(key) => {

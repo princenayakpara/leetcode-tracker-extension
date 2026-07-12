@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 /** One-row filter strip — filters live above charts/tables, never scattered per-widget. */
 export function FilterBar({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 shadow-sm">{children}</div>
+  return <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface p-3">{children}</div>
 }
 
 export interface FilterSelectOption {
@@ -22,10 +22,10 @@ export function FilterSelect({
   onChange: (value: string) => void
 }) {
   return (
-    <label className="flex items-center gap-1.5 text-sm text-slate-600">
+    <label className="flex items-center gap-1.5 text-sm text-text-secondary">
       {label}
       <select
-        className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900"
+        className="rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -49,11 +49,11 @@ export function FilterDateInput({
   onChange: (value: string) => void
 }) {
   return (
-    <label className="flex items-center gap-1.5 text-sm text-slate-600">
+    <label className="flex items-center gap-1.5 text-sm text-text-secondary">
       {label}
       <input
         type="date"
-        className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900"
+        className="rounded-md border border-border bg-surface px-2 py-1 text-sm text-text-primary"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

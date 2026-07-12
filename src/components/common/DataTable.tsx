@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { EmptyState } from './EmptyState'
 
 export interface DataTableColumn<T> {
   key: string
@@ -16,10 +17,24 @@ export interface DataTableProps<T> {
   sortBy?: string
   sortDir?: 'asc' | 'desc'
   onSortChange?: (key: string) => void
+  /** Row key to visually highlight (e.g. "Find my rank" on the leaderboard). Also sets
+   *  `id="row-<key>"` on every row so callers can scrollIntoView without a new component. */
+  highlightedRowKey?: string
+  emptyMessage?: string
 }
 
 /** Generic sortable data table used by the Sessions tab (and reusable elsewhere). */
-export function DataTable<T>({ columns, rows, getRowKey, onRowClick, sortBy, sortDir, onSortChange }: DataTableProps<T>) {
+export function DataTable<T>({
+  columns,
+  rows,
+  getRowKey,
+  onRowClick,
+  sortBy,
+  sortDir,
+  onSortChange,
+  highlightedRowKey,
+  emptyMessage = 'No sessions match these filters.',
+}: DataTableProps<T>) {
   return (
     <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
       <table className="min-w-full divide-y divide-slate-200 text-sm">
@@ -29,13 +44,23 @@ export function DataTable<T>({ columns, rows, getRowKey, onRowClick, sortBy, sor
               <th
                 key={col.key}
                 scope="col"
+                aria-sort={col.sortable ? (sortBy === col.key ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none') : undefined}
                 className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 ${
                   col.align === 'right' ? 'text-right' : 'text-left'
-                } ${col.sortable ? 'cursor-pointer select-none hover:text-slate-700' : ''}`}
-                onClick={col.sortable ? () => onSortChange?.(col.key) : undefined}
+                }`}
               >
-                {col.label}
-                {col.sortable && sortBy === col.key && <span className="ml-1">{sortDir === 'asc' ? '↑' : '↓'}</span>}
+                {col.sortable ? (
+                  <button
+                    type="button"
+                    onClick={() => onSortChange?.(col.key)}
+                    className="cursor-pointer select-none rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500 hover:text-slate-700"
+                  >
+                    {col.label}
+                    {sortBy === col.key && <span className="ml-1">{sortDir === 'asc' ? '↑' : '↓'}</span>}
+                  </button>
+                ) : (
+                  col.label
+                )}
               </th>
             ))}
           </tr>
@@ -43,24 +68,42 @@ export function DataTable<T>({ columns, rows, getRowKey, onRowClick, sortBy, sor
         <tbody className="divide-y divide-slate-100">
           {rows.length === 0 && (
             <tr>
-              <td colSpan={columns.length} className="px-4 py-8 text-center text-slate-500">
-                No sessions match these filters.
+              <td colSpan={columns.length} className="p-0">
+                <EmptyState message={emptyMessage} />
               </td>
             </tr>
           )}
-          {rows.map((row) => (
-            <tr
-              key={getRowKey(row)}
-              className={onRowClick ? 'cursor-pointer hover:bg-slate-50' : ''}
-              onClick={() => onRowClick?.(row)}
-            >
-              {columns.map((col) => (
-                <td key={col.key} className={`px-4 py-2.5 text-slate-700 ${col.align === 'right' ? 'text-right' : 'text-left'}`}>
-                  {col.render(row)}
-                </td>
-              ))}
-            </tr>
-          ))}
+          {rows.map((row) => {
+            const key = getRowKey(row)
+            const isHighlighted = highlightedRowKey === key
+            return (
+              <tr
+                key={key}
+                id={`row-${key}`}
+                tabIndex={onRowClick ? 0 : undefined}
+                className={`${onRowClick ? 'cursor-pointer hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-500' : ''} ${
+                  isHighlighted ? 'bg-amber-50 outline outline-2 -outline-offset-2 outline-amber-400' : ''
+                }`}
+                onClick={() => onRowClick?.(row)}
+                onKeyDown={
+                  onRowClick
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          onRowClick(row)
+                        }
+                      }
+                    : undefined
+                }
+              >
+                {columns.map((col) => (
+                  <td key={col.key} className={`px-4 py-2.5 text-slate-700 ${col.align === 'right' ? 'text-right' : 'text-left'}`}>
+                    {col.render(row)}
+                  </td>
+                ))}
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>
