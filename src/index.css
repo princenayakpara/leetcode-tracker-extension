@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "react-calendar-heatmap/dist/styles.css";
+
+/* Tokens below mirror src/components/charts/chartTheme.ts (validated dataviz palette,
+   light mode only). Kept in sync by hand — Tailwind's @theme needs CSS custom
+   properties, Recharts needs raw hex, so there's no single source of truth without a
+   build step; chartTheme.ts is canonical if they ever drift. */
+@theme {
+  --color-difficulty-easy: #0ca30c;
+  --color-difficulty-medium: #fab219;
+  --color-difficulty-hard: #d03b3b;
+}
+
+body {
+  @apply bg-[#f9f9f7] text-[#0b0b0b];
+}
+
+/* react-calendar-heatmap color scale — sequential blue ramp (SEQUENTIAL_BLUE in chartTheme.ts) */
+.react-calendar-heatmap .color-empty {
+  fill: #e1e0d9;
+}
+.react-calendar-heatmap .color-scale-1 {
+  fill: #b7d3f6;
+}
+.react-calendar-heatmap .color-scale-2 {
+  fill: #6da7ec;
+}
+.react-calendar-heatmap .color-scale-3 {
+  fill: #2a78d6;
+}
+.react-calendar-heatmap .color-scale-4 {
+  fill: #184f95;
+}
